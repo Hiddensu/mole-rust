@@ -1,0 +1,99 @@
+{
+  "version": "1.77.0",
+  "note": "清理目标与系统维护命令。改这个文件即可生效，不必重新编译。上游 mole 更新后运行 tools/update-rules.sh 比对。",
+  "clean": [
+    { "group": "UserCache", "name": "应用缓存目录", "path": "~/Library/Caches", "kind": "dir_contents", "note": "~/Library/Caches" },
+    { "group": "UserCache", "name": "容器缓存", "path": "~/Library/Containers/com.apple.QuickLook.thumbnailcache", "kind": "path", "note": "QuickLook 缩略图" },
+    { "group": "UserCache", "name": "身份验证缓存", "path": "~/Library/IdentityCaches", "kind": "glob", "note": "iCloud 身份令牌缓存，会自动重建" },
+    { "group": "UserCache", "name": "Siri 建议缓存", "path": "~/Library/Suggestions", "kind": "glob", "note": "Siri 与 Spotlight 建议索引" },
+    { "group": "UserCache", "name": "信息预览缓存", "path": "~/Library/Messages/Caches", "kind": "glob", "note": "信息里附件的预览与表情缓存" },
+    { "group": "UserCache", "name": "信息表情缓存", "path": "~/Library/Messages/StickerCache", "kind": "glob", "note": "信息表情贴纸缓存" },
+    { "group": "UserCache", "name": "输入法缓存", "path": "~/Library/Input Methods", "kind": "glob", "keep_dir": true, "note": "第三方输入法缓存，保留输入法本体" },
+    { "group": "UserCache", "name": "设备固件缓存", "path": "~/Library/iTunes", "kind": "glob", "min_size_mb": 100, "note": "iOS/iPadOS 更新包 .ipsw，动辄数 GB" },
+    { "group": "UserCache", "name": "旧邮件附件", "path": "~/Library/Mail Downloads", "kind": "glob", "keep_dir": true, "min_age_days": 30, "min_size_mb": 5, "note": "只删 30 天前、未被改过的副本；已编辑的附件会保留" },
+
+    { "group": "Logs", "name": "用户日志", "path": "~/Library/Logs", "kind": "dir_contents", "note": "~/Library/Logs" },
+    { "group": "Logs", "name": "崩溃报告", "path": "~/Library/Application Support/CrashReporter", "kind": "dir_contents", "note": "CrashReporter" },
+    { "group": "Logs", "name": "诊断报告", "path": "~/Library/Logs/DiagnosticReports", "kind": "dir_contents", "note": "DiagnosticReports" },
+    { "group": "Logs", "name": "用户诊断报告", "path": "~/Library/DiagnosticReports", "kind": "glob", "note": "旧版 macOS 的报告位置" },
+    { "group": "Logs", "name": "系统日志", "path": "/Library/Logs", "kind": "dir_contents", "note": "需要管理员权限" },
+
+    { "group": "Developer", "name": "Xcode DerivedData", "path": "~/Library/Developer/Xcode/DerivedData", "kind": "dir_contents", "note": "编译中间产物" },
+    { "group": "Developer", "name": "Xcode 设备支持", "path": "~/Library/Developer/Xcode/iOS DeviceSupport", "kind": "dir_contents", "note": "旧版本 iOS 调试符号" },
+    { "group": "Developer", "name": "Xcode Archives", "path": "~/Library/Developer/Xcode/Archives", "kind": "dir_contents", "note": "已归档的构建包" },
+    { "group": "Developer", "name": "CoreSimulator 缓存", "path": "~/Library/Developer/CoreSimulator/Caches", "kind": "dir_contents", "note": "模拟器缓存" },
+    { "group": "Developer", "name": "Homebrew 缓存", "path": "~/Library/Caches/Homebrew", "kind": "dir_contents", "note": "已下载的安装包" },
+    { "group": "Developer", "name": "npm 缓存", "path": "~/.npm/_cacache", "kind": "dir_contents", "note": "Node 包缓存" },
+    { "group": "Developer", "name": "pnpm store", "path": "~/Library/pnpm/store", "kind": "dir_contents", "note": "pnpm 内容寻址存储" },
+    { "group": "Developer", "name": "Yarn 缓存", "path": "~/Library/Caches/Yarn", "kind": "dir_contents", "note": "Yarn 包缓存" },
+    { "group": "Developer", "name": "pip 缓存", "path": "~/Library/Caches/pip", "kind": "dir_contents", "note": "Python 包缓存" },
+    { "group": "Developer", "name": "CocoaPods 缓存", "path": "~/Library/Caches/CocoaPods", "kind": "dir_contents", "note": "Pod 规格缓存" },
+    { "group": "Developer", "name": "SwiftPM 缓存", "path": "~/Library/Caches/org.swift.swiftpm", "kind": "dir_contents", "note": "Swift 包缓存" },
+    { "group": "Developer", "name": "Gradle 缓存", "path": "~/.gradle/caches", "kind": "dir_contents", "note": "JVM 构建缓存" },
+    { "group": "Developer", "name": "Cargo 缓存", "path": "~/.cargo/registry/cache", "kind": "dir_contents", "note": "crates.io 下载缓存" },
+    { "group": "Developer", "name": "Go 模块缓存", "path": "~/Library/Caches/go-build", "kind": "dir_contents", "note": "Go 编译缓存" },
+
+    { "group": "Browser", "name": "Safari 缓存", "path": "~/Library/Caches/com.apple.Safari", "kind": "dir_contents", "note": "网页缓存" },
+    { "group": "Browser", "name": "Chrome 缓存", "path": "~/Library/Caches/Google/Chrome", "kind": "dir_contents", "note": "网页缓存" },
+    { "group": "Browser", "name": "Edge 缓存", "path": "~/Library/Caches/Microsoft Edge", "kind": "dir_contents", "note": "网页缓存" },
+    { "group": "Browser", "name": "Firefox 缓存", "path": "~/Library/Caches/Firefox", "kind": "dir_contents", "note": "网页缓存" },
+    { "group": "Browser", "name": "Arc 缓存", "path": "~/Library/Caches/Arc", "kind": "dir_contents", "note": "网页缓存" },
+    { "group": "Browser", "name": "Brave 缓存", "path": "~/Library/Caches/BraveSoftware", "kind": "dir_contents", "note": "网页缓存" },
+
+    { "group": "Trash", "name": "废纸篓", "path": "~/.Trash", "kind": "dir_contents", "note": "清空后不可恢复" },
+    { "group": "Trash", "name": "系统临时目录", "path": "$TMPDIR", "kind": "dir_contents", "note": "本次登录的临时文件" },
+
+    { "group": "System", "name": "系统共享缓存", "path": "/Library/Caches", "kind": "dir_contents", "note": "需要管理员权限" },
+    { "group": "System", "name": "系统崩溃报告", "path": "/Library/Application Support/CrashReporter", "kind": "dir_contents", "note": "需要管理员权限" }
+  ],
+  "optimize": [
+    {
+      "id": "dns",
+      "title": "刷新 DNS 缓存",
+      "detail": "清空 mDNSResponder 解析缓存，修复域名解析异常或网站打不开的问题。",
+      "script": "dscacheutil -flushcache; killall -HUP mDNSResponder",
+      "needs_admin": true,
+      "note": "立即生效"
+    },
+    {
+      "id": "quicklook",
+      "title": "清理 QuickLook 缩略图",
+      "detail": "重建快速预览的缩略图数据库，修复预览图标显示异常。",
+      "script": "qlmanage -r cache; rm -rf \"$HOME/Library/Caches/com.apple.QuickLook.thumbnailcache\"",
+      "needs_admin": false,
+      "note": "首次预览会稍慢"
+    },
+    {
+      "id": "launchservices",
+      "title": "重建 LaunchServices 数据库",
+      "detail": "修复「打开方式」菜单里出现重复或失效应用的问题。",
+      "script": "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -kill -r -domain local -domain system -domain user",
+      "needs_admin": true,
+      "note": "完成后建议注销重新登录"
+    },
+    {
+      "id": "fonts",
+      "title": "重建字体缓存",
+      "detail": "清空系统字体缓存，解决字体显示错乱或第三方字体不生效。",
+      "script": "atsutil databases -remove",
+      "needs_admin": true,
+      "note": "需要重新登录"
+    },
+    {
+      "id": "spotlight",
+      "title": "重建 Spotlight 索引",
+      "detail": "重新建立全盘搜索索引，修复搜索结果缺失或过期。",
+      "script": "mdutil -E /",
+      "needs_admin": true,
+      "note": "后台索引可能持续数十分钟"
+    },
+    {
+      "id": "simctl",
+      "title": "清理不可用的 iOS 模拟器",
+      "detail": "删除 Xcode 中失效的模拟器运行时，回收磁盘空间。",
+      "script": "xcrun simctl delete unavailable",
+      "needs_admin": false,
+      "note": "仅影响 Xcode 模拟器"
+    }
+  ]
+}
